@@ -2,6 +2,7 @@ package ch.zhaw.clubpoints.controller;
 
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import ch.zhaw.clubpoints.model.Assignment;
 import ch.zhaw.clubpoints.service.PointsService;
 import ch.zhaw.clubpoints.service.PointsService.PointsSummary;
@@ -16,11 +17,12 @@ public class PointsController {
     private final PointsService pointsService;
 
     @GetMapping("/members/{memberId}/points")
+    @PreAuthorize("hasRole('ADMIN') or @clubAccess.isSelf(#memberId)")
     public PointsSummary getPointsSummary(
-            @PathVariable String memberId) {
+        @PathVariable String memberId) {
 
-        return pointsService.getPointsSummary(memberId);
-    }
+    return pointsService.getPointsSummary(memberId);
+}
 
     @PutMapping("/assignments/{id}/complete")
     public Assignment completeAssignment(

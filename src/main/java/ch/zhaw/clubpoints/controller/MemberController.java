@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import ch.zhaw.clubpoints.model.Member;
 import ch.zhaw.clubpoints.service.MemberService;
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -23,9 +23,10 @@ public class MemberController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @clubAccess.isSelf(#id)")
     public Member getMemberById(@PathVariable String id) {
         return memberService.getMemberById(id);
-    }
+}
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

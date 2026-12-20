@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import ch.zhaw.clubpoints.model.Job;
 import ch.zhaw.clubpoints.service.JobService;
 
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
