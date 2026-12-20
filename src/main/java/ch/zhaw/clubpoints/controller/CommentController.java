@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import ch.zhaw.clubpoints.model.Comment;
 import ch.zhaw.clubpoints.service.CommentService;
 

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import ch.zhaw.clubpoints.model.Assignment;
 import ch.zhaw.clubpoints.service.AssignmentService;
 
@@ -23,16 +24,18 @@ public class AssignmentController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @clubAccess.ownsAssignment(#id)")
     public Assignment getAssignmentById(@PathVariable String id) {
         return assignmentService.getAssignmentById(id);
-    }
+}
 
     @GetMapping("/member/{memberId}")
+    @PreAuthorize("hasRole('ADMIN') or @clubAccess.isSelf(#memberId)")
     public List<Assignment> getAssignmentsByMember(
-            @PathVariable String memberId) {
+        @PathVariable String memberId) {
 
-        return assignmentService.getAssignmentsByMember(memberId);
-    }
+    return assignmentService.getAssignmentsByMember(memberId);
+}
 
     @GetMapping("/job/{jobId}")
     public List<Assignment> getAssignmentsByJob(
@@ -52,9 +55,10 @@ public class AssignmentController {
     }
 
     @PutMapping("/{id}/cancel")
+    @PreAuthorize("hasRole('ADMIN') or @clubAccess.ownsAssignment(#id)")
     public Assignment cancelAssignment(@PathVariable String id) {
         return assignmentService.cancelAssignment(id);
-    }
+}
 
     public record AssignmentRequest(
             String memberId,
