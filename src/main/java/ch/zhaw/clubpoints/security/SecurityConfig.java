@@ -77,6 +77,7 @@ public class SecurityConfig {
 
                 // Admin and member
                 .requestMatchers(HttpMethod.GET,
+                        "/api/recommendations/me",
                         "/api/members/me",
                         "/api/members/*",
                         "/api/members/*/points",
