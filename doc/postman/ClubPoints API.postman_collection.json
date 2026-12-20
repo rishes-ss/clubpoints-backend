@@ -1,0 +1,2897 @@
+{
+  "info": {
+    "_postman_id": "eceb6c8c-97f6-4eed-b994-c7fbc113ee24",
+    "name": "ClubPoints API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58612326",
+    "_collection_link": "https://go.postman.co/collection/58612326-eceb6c8c-97f6-4eed-b994-c7fbc113ee24?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Get all members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Members retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/members",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "182"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:20:26 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"auth0Id\": null,\n    \"email\": \"max@example.com\",\n    \"firstName\": \"Max\",\n    \"id\": \"6b1e76bd861b867cb4934b74\",\n    \"lastName\": \"Muster\",\n    \"points\": 0,\n    \"role\": \"MEMBER\",\n    \"targetPoints\": 20,\n    \"team\": \"2. Mannschaft\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get member by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members/{{memberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "{{memberId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Member found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/{{memberId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "{{memberId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "180"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:22:53 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"auth0Id\": null,\n  \"email\": \"max@example.com\",\n  \"firstName\": \"Max\",\n  \"id\": \"6b1e76bd861b867cb4934b74\",\n  \"lastName\": \"Muster\",\n  \"points\": 0,\n  \"role\": \"MEMBER\",\n  \"targetPoints\": 20,\n  \"team\": \"2. Mannschaft\"\n}"
+            },
+            {
+              "name": "404 Not Found - Member not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/unknown",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "unknown"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:40:56 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-13T12:40:56.889Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"path\": \"/api/members/unknown\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Peter\",\r\n    \"lastName\": \"Muster\",\r\n    \"email\": \"peter@example.com\",\r\n    \"team\": \"1. Mannschaft\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Member created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"Peter\",\r\n    \"lastName\": \"Muster\",\r\n    \"email\": \"peter@example.com\",\r\n    \"team\": \"1. Mannschaft\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/members",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "184"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:24:22 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"auth0Id\": null,\n  \"email\": \"peter@example.com\",\n  \"firstName\": \"Peter\",\n  \"id\": \"6b1e8e76d7c5786ad97a740a\",\n  \"lastName\": \"Muster\",\n  \"points\": 0,\n  \"role\": \"MEMBER\",\n  \"targetPoints\": 20,\n  \"team\": \"1. Mannschaft\"\n}"
+            },
+            {
+              "name": "409 Conflict - Email already exists",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"Peter\",\r\n    \"lastName\": \"Muster\",\r\n    \"email\": \"peter@example.com\",\r\n    \"team\": \"1. Mannschaft\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/members",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:38:53 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-13T12:38:53.248Z\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"path\": \"/api/members\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Max\",\r\n    \"lastName\": \"Muster\",\r\n    \"email\": \"max@example.com\",\r\n    \"team\": \"2. Mannschaft\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/members/{{memberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "{{memberId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Member updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"Max\",\r\n    \"lastName\": \"Muster\",\r\n    \"email\": \"max@example.com\",\r\n    \"team\": \"2. Mannschaft\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/{{memberId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "{{memberId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "180"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:37:52 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"auth0Id\": null,\n  \"email\": \"max@example.com\",\n  \"firstName\": \"Max\",\n  \"id\": \"6b1e76bd861b867cb4934b74\",\n  \"lastName\": \"Muster\",\n  \"points\": 0,\n  \"role\": \"MEMBER\",\n  \"targetPoints\": 20,\n  \"team\": \"2. Mannschaft\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Get all jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Jobs retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "282"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:43:46 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"cancellationDeadline\": \"2026-12-16T10:00:00\",\n    \"createdBy\": null,\n    \"description\": \"Essen und Getränke verkaufen\",\n    \"endTime\": \"2026-12-19T14:00:00\",\n    \"id\": \"6b1e8696d7c5786ad97a7409\",\n    \"location\": \"Clubhaus\",\n    \"points\": 4,\n    \"requiredMembers\": 3,\n    \"startTime\": \"2026-12-19T10:00:00\",\n    \"title\": \"Foodtruck\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get job by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Job found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{jobId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "280"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:44:50 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"cancellationDeadline\": \"2026-12-16T10:00:00\",\n  \"createdBy\": null,\n  \"description\": \"Essen und Getränke verkaufen\",\n  \"endTime\": \"2026-12-19T14:00:00\",\n  \"id\": \"6b1e8696d7c5786ad97a7409\",\n  \"location\": \"Clubhaus\",\n  \"points\": 4,\n  \"requiredMembers\": 3,\n  \"startTime\": \"2026-12-19T10:00:00\",\n  \"title\": \"Foodtruck\"\n}"
+            },
+            {
+              "name": "404 Not Found - Job not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs/unknown",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "unknown"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:56:02 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-13T12:56:02.953Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"path\": \"/api/jobs/unknown\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create job",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Schiedsrichter\",\r\n    \"description\": \"Juniorenspiel leiten\",\r\n    \"location\": \"Sportplatz\",\r\n    \"startTime\": \"2026-12-19T15:00:00\",\r\n    \"endTime\": \"2026-12-19T17:00:00\",\r\n    \"cancellationDeadline\": \"2026-12-16T15:00:00\",\r\n    \"points\": 2,\r\n    \"requiredMembers\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Job created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Schiedsrichter\",\r\n    \"description\": \"Juniorenspiel leiten\",\r\n    \"location\": \"Sportplatz\",\r\n    \"startTime\": \"2026-12-19T15:00:00\",\r\n    \"endTime\": \"2026-12-19T17:00:00\",\r\n    \"cancellationDeadline\": \"2026-12-16T15:00:00\",\r\n    \"points\": 2,\r\n    \"requiredMembers\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "278"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:52:23 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"cancellationDeadline\": \"2026-12-16T15:00:00\",\n  \"createdBy\": null,\n  \"description\": \"Juniorenspiel leiten\",\n  \"endTime\": \"2026-12-19T17:00:00\",\n  \"id\": \"6b1e9507d7c5786ad97a740b\",\n  \"location\": \"Sportplatz\",\n  \"points\": 2,\n  \"requiredMembers\": 1,\n  \"startTime\": \"2026-12-19T15:00:00\",\n  \"title\": \"Schiedsrichter\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Invalid job data",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Schiedsrichter\",\r\n    \"description\": \"Juniorenspiel leiten\",\r\n    \"location\": \"Sportplatz\",\r\n    \"startTime\": \"2026-12-19T15:00:00\",\r\n    \"endTime\": \"2026-12-19T17:00:00\",\r\n    \"cancellationDeadline\": \"2026-12-16T15:00:00\",\r\n    \"points\": -2,\r\n    \"requiredMembers\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:55:07 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-13T12:55:07.803Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/api/jobs\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update job",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Foodtruck\",\r\n    \"description\": \"Essen und Getränke verkaufen\",\r\n    \"location\": \"Clubhaus\",\r\n    \"startTime\": \"2026-12-19T10:00:00\",\r\n    \"endTime\": \"2026-12-19T14:00:00\",\r\n    \"cancellationDeadline\": \"2026-12-16T10:00:00\",\r\n    \"points\": 4,\r\n    \"requiredMembers\": 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Job updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Foodtruck\",\r\n    \"description\": \"Essen und Getränke verkaufen\",\r\n    \"location\": \"Clubhaus\",\r\n    \"startTime\": \"2026-12-19T10:00:00\",\r\n    \"endTime\": \"2026-12-19T14:00:00\",\r\n    \"cancellationDeadline\": \"2026-12-16T10:00:00\",\r\n    \"points\": 4,\r\n    \"requiredMembers\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "jobs",
+                    "{{jobId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "280"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 12:54:17 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"cancellationDeadline\": \"2026-12-16T10:00:00\",\n  \"createdBy\": null,\n  \"description\": \"Essen und Getränke verkaufen\",\n  \"endTime\": \"2026-12-19T14:00:00\",\n  \"id\": \"6b1e8696d7c5786ad97a7409\",\n  \"location\": \"Clubhaus\",\n  \"points\": 4,\n  \"requiredMembers\": 5,\n  \"startTime\": \"2026-12-19T10:00:00\",\n  \"title\": \"Foodtruck\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "Create assignment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"memberId\": \"{{memberId}}\",\r\n    \"jobId\": \"{{jobId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Assignment created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{memberId}}\",\r\n    \"jobId\": \"{{jobId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "191"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:40:00 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"assignedAt\": \"2026-12-18T14:40:00.6136709\",\n  \"id\": \"6b2537b07e6ca927e831b8eb\",\n  \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n  \"memberId\": \"6b1e76bd861b867cb4934b74\",\n  \"pointsAwarded\": false,\n  \"status\": \"ASSIGNED\"\n}"
+            },
+            {
+              "name": "409 Conflict - Member already assigned",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{memberId}}\",\r\n    \"jobId\": \"{{jobId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:49:46 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-18T13:49:46.023Z\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"path\": \"/api/assignments\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get all assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Assignments retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "189"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:44:07 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"assignedAt\": \"2026-12-18T14:40:00.613\",\n    \"id\": \"6b2537b07e6ca927e831b8eb\",\n    \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n    \"memberId\": \"6b1e76bd861b867cb4934b74\",\n    \"pointsAwarded\": false,\n    \"status\": \"ASSIGNED\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get assignment by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/{{assignmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "{{assignmentId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Assignment found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{assignmentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{assignmentId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "187"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:45:58 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"assignedAt\": \"2026-12-18T14:40:00.613\",\n  \"id\": \"6b2537b07e6ca927e831b8eb\",\n  \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n  \"memberId\": \"6b1e76bd861b867cb4934b74\",\n  \"pointsAwarded\": false,\n  \"status\": \"ASSIGNED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get assignments by member",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/member/{{memberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "member",
+                "{{memberId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Member assignments retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/member/{{memberId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "member",
+                    "{{memberId}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "189"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:46:54 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"assignedAt\": \"2026-12-18T14:40:00.613\",\n    \"id\": \"6b2537b07e6ca927e831b8eb\",\n    \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n    \"memberId\": \"6b1e76bd861b867cb4934b74\",\n    \"pointsAwarded\": false,\n    \"status\": \"ASSIGNED\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get assignments by job",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/job/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "job",
+                "{{jobId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Job assignments retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/job/{{jobId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "job",
+                    "{{jobId}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "189"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:48:05 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"assignedAt\": \"2026-12-18T14:40:00.613\",\n    \"id\": \"6b2537b07e6ca927e831b8eb\",\n    \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n    \"memberId\": \"6b1e76bd861b867cb4934b74\",\n    \"pointsAwarded\": false,\n    \"status\": \"ASSIGNED\"\n  }\n]"
+            },
+            {
+              "name": "200 OK - Job assignments after replacement",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/job/{{jobId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "job",
+                    "{{jobId}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "377"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:40:34 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"assignedAt\": \"2026-12-18T14:40:00.613\",\n    \"id\": \"6b2537b07e6ca927e831b8eb\",\n    \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n    \"memberId\": \"6b1e76bd861b867cb4934b74\",\n    \"pointsAwarded\": false,\n    \"status\": \"REPLACED\"\n  },\n  {\n    \"assignedAt\": \"2026-12-18T16:22:59.136\",\n    \"id\": \"6b254fd387df76ab2996178f\",\n    \"jobId\": \"6b1e8696d7c5786ad97a7409\",\n    \"memberId\": \"6b1e8e76d7c5786ad97a740a\",\n    \"pointsAwarded\": false,\n    \"status\": \"ASSIGNED\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Cancel assignment",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/{{assignmentId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "{{assignmentId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request - Cancellation deadline passed",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{assignmentId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{assignmentId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 13:48:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-18T13:48:58.760Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/api/assignments/6b2537b07e6ca927e831b8eb/cancel\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Replacement Requests",
+      "item": [
+        {
+          "name": "Create replacement request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"assignmentId\": \"{{assignmentId}}\",\r\n    \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Replacement request created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"assignmentId\": \"{{assignmentId}}\",\r\n    \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "315"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:04:51 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"acceptedAt\": null,\n  \"acceptedBy\": null,\n  \"assignmentId\": \"6b2537b07e6ca927e831b8eb\",\n  \"createdAt\": \"2026-12-18T16:04:51.3567433\",\n  \"id\": \"6b254b9387df76ab2996178e\",\n  \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\",\n  \"requestedBy\": \"6b1e76bd861b867cb4934b74\",\n  \"status\": \"OPEN\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get all replacement requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Replacement requests retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "313"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:09:57 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"acceptedAt\": null,\n    \"acceptedBy\": null,\n    \"assignmentId\": \"6b2537b07e6ca927e831b8eb\",\n    \"createdAt\": \"2026-12-18T16:04:51.356\",\n    \"id\": \"6b254b9387df76ab2996178e\",\n    \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\",\n    \"requestedBy\": \"6b1e76bd861b867cb4934b74\",\n    \"status\": \"OPEN\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get open replacement requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests/open",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests",
+                "open"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Open requests retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/open",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "open"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "313"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:10:38 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"acceptedAt\": null,\n    \"acceptedBy\": null,\n    \"assignmentId\": \"6b2537b07e6ca927e831b8eb\",\n    \"createdAt\": \"2026-12-18T16:04:51.356\",\n    \"id\": \"6b254b9387df76ab2996178e\",\n    \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\",\n    \"requestedBy\": \"6b1e76bd861b867cb4934b74\",\n    \"status\": \"OPEN\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get replacement request by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests",
+                "{{replacementRequestId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Replacement request found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "311"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:11:29 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"acceptedAt\": null,\n  \"acceptedBy\": null,\n  \"assignmentId\": \"6b2537b07e6ca927e831b8eb\",\n  \"createdAt\": \"2026-12-18T16:04:51.356\",\n  \"id\": \"6b254b9387df76ab2996178e\",\n  \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\",\n  \"requestedBy\": \"6b1e76bd861b867cb4934b74\",\n  \"status\": \"OPEN\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Accept replacement request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request - Cannot accept own request",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{memberId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/accept",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "accept"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:22:26 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-18T15:22:26.646Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/api/replacement-requests/6b254b9387df76ab2996178e/accept\"\n}"
+            },
+            {
+              "name": "200 OK - Replacement accepted",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{replacementMemberId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/accept",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "accept"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "361"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:22:59 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"acceptedAt\": \"2026-12-18T16:22:59.230144\",\n  \"acceptedBy\": \"6b1e8e76d7c5786ad97a740a\",\n  \"assignmentId\": \"6b2537b07e6ca927e831b8eb\",\n  \"createdAt\": \"2026-12-18T16:04:51.356\",\n  \"id\": \"6b254b9387df76ab2996178e\",\n  \"message\": \"Ich kann leider nicht kommen. Ich zahle 50 CHF an die Person, die meinen Einsatz übernimmt.\",\n  \"requestedBy\": \"6b1e76bd861b867cb4934b74\",\n  \"status\": \"ACCEPTED\"\n}"
+            },
+            {
+              "name": "409 Conflict - Request already accepted",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{replacementMemberId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/accept",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "accept"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 18 Dec 2026 15:23:39 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-18T15:23:39.981Z\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"path\": \"/api/replacement-requests/6b254b9387df76ab2996178e/accept\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Create comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"memberId\": \"{{replacementMemberId}}\",\r\n    \"message\": \"Ich übernehme gerne deinen Einsatz. Wir können die Details noch besprechen.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests",
+                "{{replacementRequestId}}",
+                "comments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Comment created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{replacementMemberId}}\",\r\n    \"message\": \"Ich übernehme gerne deinen Einsatz. Wir können die Details noch besprechen.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "253"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 09:08:21 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"createdAt\": \"2026-12-19T10:08:21.4788284\",\n  \"id\": \"6b26498587df76ab29961794\",\n  \"memberId\": \"6b1e8e76d7c5786ad97a740a\",\n  \"message\": \"Ich übernehme gerne deinen Einsatz. Wir können die Details noch besprechen.\",\n  \"replacementRequestId\": \"6b254b9387df76ab2996178e\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Empty comment",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"{{replacementMemberId}}\",\r\n    \"message\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 09:16:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-19T09:16:48.298Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/api/replacement-requests/6b254b9387df76ab2996178e/comments\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get comments by request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "replacement-requests",
+                "{{replacementRequestId}}",
+                "comments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Comments retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/replacement-requests/{{replacementRequestId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "replacement-requests",
+                    "{{replacementRequestId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "251"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 09:15:53 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"createdAt\": \"2026-12-19T10:08:21.478\",\n    \"id\": \"6b26498587df76ab29961794\",\n    \"memberId\": \"6b1e8e76d7c5786ad97a740a\",\n    \"message\": \"Ich übernehme gerne deinen Einsatz. Wir können die Details noch besprechen.\",\n    \"replacementRequestId\": \"6b254b9387df76ab2996178e\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Points",
+      "item": [
+        {
+          "name": "Get points summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Points summary retrieved",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"...\",\r\n    \"points\": 0,\r\n    \"targetPoints\": 20,\r\n    \"remainingPoints\": 20,\r\n    \"amountDueChf\": 400\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/{{memberId}}/points",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "{{memberId}}",
+                    "points"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "108"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 10:08:03 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"memberId\": \"6b1e76bd861b867cb4934b74\",\n  \"points\": 0,\n  \"targetPoints\": 20,\n  \"remainingPoints\": 20,\n  \"amountDueChf\": 400\n}"
+            },
+            {
+              "name": "200 OK - Points awarded",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"memberId\": \"...\",\r\n    \"points\": 0,\r\n    \"targetPoints\": 20,\r\n    \"remainingPoints\": 20,\r\n    \"amountDueChf\": 400\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/{{memberId}}/points",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "{{memberId}}",
+                    "points"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "108"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 14:18:19 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"memberId\": \"6b1e76bd861b867cb4934b74\",\n  \"points\": 4,\n  \"targetPoints\": 20,\n  \"remainingPoints\": 16,\n  \"amountDueChf\": 320\n}"
+            }
+          ]
+        },
+        {
+          "name": "Complete assignment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request - Job has not ended yet",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{pointsAssignmentId}}/complete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{pointsAssignmentId}}",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 14:01:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-19T14:01:47.264Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/api/assignments/6b2680b69f9e88dc77e70a89/complete\"\n}"
+            },
+            {
+              "name": "200 OK - Assignment completed",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{pointsAssignmentId}}/complete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{pointsAssignmentId}}",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "187"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 14:17:33 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"assignedAt\": \"2026-12-19T14:03:50.116\",\n  \"id\": \"6b2680b69f9e88dc77e70a89\",\n  \"jobId\": \"6b267b0a9f9e88dc77e70a88\",\n  \"memberId\": \"6b1e76bd861b867cb4934b74\",\n  \"pointsAwarded\": true,\n  \"status\": \"COMPLETED\"\n}"
+            },
+            {
+              "name": "409 Conflict - Points already awarded",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{pointsAssignmentId}}/complete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{pointsAssignmentId}}",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 14:22:02 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-19T14:22:02.629Z\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"path\": \"/api/assignments/6b2680b69f9e88dc77e70a89/complete\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark no-show",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/{{noShowAssignmentId}}/no-show",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "{{noShowAssignmentId}}",
+                "no-show"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - No-show recorded",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/assignments/{{noShowAssignmentId}}/no-show",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "assignments",
+                    "{{noShowAssignmentId}}",
+                    "no-show"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "186"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 14:24:29 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"assignedAt\": \"2026-12-19T14:04:41.609\",\n  \"id\": \"6b2680e99f9e88dc77e70a8a\",\n  \"jobId\": \"6b267b0a9f9e88dc77e70a88\",\n  \"memberId\": \"6b1e8e76d7c5786ad97a740a\",\n  \"pointsAwarded\": false,\n  \"status\": \"NO_SHOW\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get current member",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "ClubPoints Member",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code_with_pkce",
+                  "type": "string"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/authorize",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/oauth/token",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "{{auth_secret_0lm4}}",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid profile email",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "body",
+                  "type": "string"
+                },
+                {
+                  "key": "authRequestParams",
+                  "value": [
+                    {
+                      "enabled": true,
+                      "key": "audience",
+                      "send_as": "request_url",
+                      "value": "https://clubpoints-api"
+                    },
+                    {
+                      "enabled": true,
+                      "key": "prompt",
+                      "send_as": "request_url",
+                      "value": "login"
+                    }
+                  ],
+                  "type": "any"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "https://oauth.pstmn.io/v1/callback",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Authenticated member",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "me"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "170"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 20 Dec 2026 18:02:03 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6b1e76bd861b867cb4934b74\",\n  \"firstName\": \"Max\",\n  \"lastName\": \"Muster\",\n  \"email\": \"member@clubpoints.ch\",\n  \"team\": \"2. Mannschaft\",\n  \"role\": \"MEMBER\",\n  \"points\": 4,\n  \"targetPoints\": 20\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get current admin",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientId",
+                  "value": "{{auth_secret_0lm4}}",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/oauth/token",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/authorize",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "ClubPoints Member",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid profile email",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "body",
+                  "type": "string"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "https://oauth.pstmn.io/v1/callback",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code_with_pkce",
+                  "type": "string"
+                },
+                {
+                  "key": "authRequestParams",
+                  "value": [
+                    {
+                      "enabled": true,
+                      "key": "audience",
+                      "send_as": "request_url",
+                      "value": "https://clubpoints-api"
+                    },
+                    {
+                      "enabled": true,
+                      "key": "prompt",
+                      "send_as": "request_url",
+                      "value": "login"
+                    }
+                  ],
+                  "type": "any"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Authenticated admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/members/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "members",
+                    "me"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "170"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 20 Dec 2026 18:17:04 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6b1e8e76d7c5786ad97a740a\",\n  \"firstName\": \"Peter\",\n  \"lastName\": \"Muster\",\n  \"email\": \"admin@clubpoints.ch\",\n  \"team\": \"1. Mannschaft\",\n  \"role\": \"ADMIN\",\n  \"points\": 0,\n  \"targetPoints\": 20\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get all members as member",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientId",
+                  "value": "{{auth_secret_0lm4}}",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/oauth/token",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/authorize",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "ClubPoints Member",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid profile email",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "body",
+                  "type": "string"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "https://oauth.pstmn.io/v1/callback",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code_with_pkce",
+                  "type": "string"
+                },
+                {
+                  "key": "authRequestParams",
+                  "value": [
+                    {
+                      "enabled": true,
+                      "key": "audience",
+                      "send_as": "request_url",
+                      "value": "https://clubpoints-api"
+                    },
+                    {
+                      "enabled": true,
+                      "key": "prompt",
+                      "send_as": "request_url",
+                      "value": "login"
+                    }
+                  ],
+                  "type": "any"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get foreign points as member",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientId",
+                  "value": "{{auth_secret_0lm4}}",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/oauth/token",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "https://dev-24c8yjxa04g5sbqb.us.auth0.com/authorize",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "ClubPoints Member",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid profile email",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "body",
+                  "type": "string"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "https://oauth.pstmn.io/v1/callback",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code_with_pkce",
+                  "type": "string"
+                },
+                {
+                  "key": "authRequestParams",
+                  "value": [
+                    {
+                      "enabled": true,
+                      "key": "audience",
+                      "send_as": "request_url",
+                      "value": "https://clubpoints-api"
+                    },
+                    {
+                      "enabled": true,
+                      "key": "prompt",
+                      "send_as": "request_url",
+                      "value": "login"
+                    }
+                  ],
+                  "type": "any"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/members/6b1e8e76d7c5786ad97a740a/points",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "6b1e8e76d7c5786ad97a740a",
+                "points"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get AI Recommendation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "jobId",
+      "value": ""
+    },
+    {
+      "key": "assignmentId",
+      "value": ""
+    },
+    {
+      "key": "replacementRequestId",
+      "value": ""
+    },
+    {
+      "key": "replacementMemberId",
+      "value": ""
+    },
+    {
+      "key": "pointsJobId",
+      "value": ""
+    },
+    {
+      "key": "pointsAssignmentId",
+      "value": ""
+    },
+    {
+      "key": "noShowAssignmentId",
+      "value": ""
+    },
+    {
+      "key": "auth_secret_0lm4",
+      "secret": true
+    }
+  ]
+}
